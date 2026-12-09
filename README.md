@@ -4,11 +4,13 @@ PDF・写真の座標表を切り抜き、PC内のAIで読み取り、原画像�
 
 **v1.1 正式版／使用期限なし**
 
+[English overview](#english)
+
 ## ダウンロード
 
 **[COORDOCR-v1.1.zip（約2.12GB）](https://github.com/chosashi-tsurumi/coordocr/releases/download/v1.1/COORDOCR-v1.1.zip)**
 
-[最新リリース](https://github.com/chosashi-tsurumi/coordocr/releases/latest) ／ [公式配布ページ・操作案内](https://chosashi-tsurumi.jp/coordocr)
+[最新リリース](https://github.com/chosashi-tsurumi/coordocr/releases/latest) ／ [公式配布ページ・操作案内](https://chosashi-tsurumi.jp/coordocr?utm_source=github&utm_medium=referral&utm_campaign=coordocr&utm_content=readme_ja)
 
 GitHubの「Source code」ではなく、上記の配布ZIPを選んでください。
 
@@ -54,3 +56,17 @@ CPUのみの場合は、**Intel第12世代以降の上位モデル、またはAM
 配布元：[土地家屋調査士 鶴見事務所](https://chosashi-tsurumi.jp/)
 
 このリポジトリは配布用です。アプリのソースは非公開です。同梱ソフトウェア・モデルのライセンスはZIP内の`licenses`をご確認ください。
+
+## English
+
+COORDOCR is a Windows app that extracts point IDs and X/Y coordinates from tables in PDFs and photos. OCR runs locally on your PC and works offline after download. You can check and correct the results against the original image before exporting them.
+
+- Crop the data rows of a coordinate table and correct perspective in photos by selecting four corners.
+- Review point IDs and X/Y values alongside the original image, then apply any corrections.
+- Export selected tables in SIMA format. CSV and Excel copies of the coordinate lists are saved in the app's `data` folder.
+
+The app interface and the official guide are currently in Japanese. COORDOCR requires 64-bit Windows 11 (x64). We recommend at least 16 GB of RAM and 8 GB of free disk space, plus space for your project data. CPU mode is enabled by default. Compatible GPUs can use CUDA or Vulkan.
+
+To get started, download the COORDOCR ZIP from the [latest release](https://github.com/chosashi-tsurumi/coordocr/releases/latest), extract the entire archive, and run `座標OCR.exe`. Always check the results against the original document before using them.
+
+[Official download page and illustrated guide (Japanese)](https://chosashi-tsurumi.jp/coordocr?utm_source=github&utm_medium=referral&utm_campaign=coordocr&utm_content=readme_en)
