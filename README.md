@@ -4,7 +4,7 @@ PDF・写真の座標表を切り抜き、PC内のAIで読み取り、原画像�
 
 **v1.1 正式版／使用期限なし**
 
-[English overview](#english)
+[English overview](#english) · [GLM-OCR guide](#reading-survey-coordinate-tables-with-glm-ocr)
 
 ## ダウンロード
 
@@ -70,3 +70,59 @@ The app interface and the official guide are currently in Japanese. COORDOCR req
 To get started, download the COORDOCR ZIP from the [latest release](https://github.com/chosashi-tsurumi/coordocr/releases/latest), extract the entire archive, and run `座標OCR.exe`. Always check the results against the original document before using them.
 
 [Official download page and illustrated guide (Japanese)](https://chosashi-tsurumi.jp/coordocr?utm_source=github&utm_medium=referral&utm_campaign=coordocr&utm_content=readme_en)
+
+### Reading survey coordinate tables with GLM-OCR
+
+[GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) can read a cropped survey table and return its rows as HTML. If you are building your own tool, you can use this workflow with your local survey formats. COORDOCR v1.1 expects **one point ID and two coordinates per row**.
+
+#### Prepare the image
+
+1. **Read the headings before cropping.** Record the column order, units, coordinate system and any offsets printed above the table. For example, `Point | Northing | Easting` and `Point | Easting | Northing` look equally plausible after the headings are removed.
+2. **Start with a clear image.** COORDOCR renders PDF pages at 360 dpi. For photos, it applies the camera's orientation and works at the original resolution. Zoom in to check that minus signs and decimal points are visible.
+3. **Straighten the table.** Rotate a tilted scan until the rows are horizontal. If the edges converge in a phone photo, use the four-corner correction described below.
+4. **Crop one table at a time.** Keep complete data rows and all three columns. Exclude titles, headings, notes and adjacent tables. Save the crop as a PNG. For long tables, split between rows and keep the crops in order.
+
+#### Add four-corner correction for phone photos
+
+A useful feature in COORDOCR is a preview that lets the user compare the original and corrected images before running OCR. To implement it in your own tool, follow these steps.
+
+1. Ask the user to click the four corners of the data area in order, **top left → top right → bottom right → bottom left**.
+2. Map those points to the corners of a rectangle in the same order. Use the longer of the top and bottom edges for the width, and the longer of the left and right edges for the height.
+3. Compute the transform with OpenCV's `getPerspectiveTransform` and apply it with `warpPerspective`. Keep the original image for comparison.
+4. Preview the result. Check that the rows are straight and that no digits or signs were clipped along the edges.
+
+This works for flat sheets photographed at an angle. For folds or curved pages, flatten the sheet and retake the photo.
+
+#### Run GLM-OCR locally
+
+COORDOCR uses [llama.cpp](https://github.com/ggml-org/llama.cpp) with [GLM-OCR-Q8_0.gguf and its matching mmproj file](https://huggingface.co/ggml-org/GLM-OCR-GGUF/tree/main). With both files in the current directory and `llama-server` on your PATH, start a local server.
+
+```sh
+llama-server -m GLM-OCR-Q8_0.gguf --mmproj mmproj-GLM-OCR-Q8_0.gguf --host 127.0.0.1 --port 8080 --ctx-size 8192 --parallel 1 --image-max-tokens 1024
+```
+
+Send the PNG first, followed by the exact prompt **`Table Recognition:`**. Post this JSON to `http://127.0.0.1:8080/v1/chat/completions`. Replace `BASE64_PNG` with the Base64-encoded bytes of the cropped PNG.
+
+```json
+{
+  "messages": [{
+    "role": "user",
+    "content": [
+      {"type": "image_url", "image_url": {"url": "data:image/png;base64,BASE64_PNG"}},
+      {"type": "text", "text": "Table Recognition:"}
+    ]
+  }],
+  "temperature": 0,
+  "max_tokens": 6144,
+  "stream": false,
+  "stop": ["</table>"]
+}
+```
+
+#### Check the result before exporting
+
+Read `choices[0].message.content` with an HTML parser. The stop sequence can leave out the closing `</table>` tag. If the response hits the token limit or ends mid-row, retry with a smaller crop.
+
+- Check the row count and point IDs against the original. Flag missing, duplicated or merged rows for review.
+- Keep coordinate values as text during review to preserve signs and trailing zeros. Check **every digit** against the image. A misread number can still be valid.
+- Map the columns using the original headings. For example, if the source lists northing first and your CAD software expects easting first, swap the two columns on export. Changing column order does not transform coordinates.
