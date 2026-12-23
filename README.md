@@ -2,13 +2,20 @@
 
 PDF・写真の座標表を切り抜き、PC内のAIで読み取り、原画像と照合・修正してSIMAへ出力するWindowsアプリです。一般の表はExcel・CSVに出力できます。
 
-**v1.2 正式版／使用期限なし**
+**v1.2.1 正式版／使用期限なし**
 
 [English overview](#english) · [GLM-OCR guide](#reading-survey-coordinate-tables-with-glm-ocr)
 
-## ダウンロード
+## ダウンロード / Download
 
-**[COORDOCR-v1.2.zip（約2.12GB）](https://github.com/chosashi-tsurumi/coordocr/releases/download/v1.2/COORDOCR-v1.2.zip)**
+| 言語 / Language | ZIP (各約2.12 GB / each) | 起動ファイル / Run |
+| --- | --- | --- |
+| 日本語 | [COORDOCR-v1.2.1-ja.zip](https://github.com/chosashi-tsurumi/coordocr/releases/download/v1.2.1/COORDOCR-v1.2.1-ja.zip) | `座標OCR.exe` |
+| English | [COORDOCR-v1.2.1-en.zip](https://github.com/chosashi-tsurumi/coordocr/releases/download/v1.2.1/COORDOCR-v1.2.1-en.zip) | `COORDOCR.exe` |
+
+使いたい言語のZIPを1つ選んでください。機能とOCRモデルは共通です。画面の言語は固定です。
+
+Choose one ZIP. Both editions have the same features and OCR model. The interface language is fixed.
 
 [最新リリース](https://github.com/chosashi-tsurumi/coordocr/releases/latest) ／ [公式配布ページ・操作案内](https://chosashi-tsurumi.jp/coordocr?utm_source=github&utm_medium=referral&utm_campaign=coordocr&utm_content=readme_ja)
 
@@ -20,7 +27,7 @@ GitHubの「Source code」ではなく、上記の配布ZIPを選んでくださ
 - 対象画像を選んでOCRし、原画像と見比べながら点名・座標を修正
 - 不要な切り抜き画像を一覧から削除して切り抜き直し
 - 点名のプリフィクス・連番設定、SIMA出力、座標一覧のCSV・Excel保存
-- CPU・CUDA・Vulkan対応（初期設定はCPU、日本語画面）
+- CPU・CUDA・Vulkan対応（初期設定はCPU）
 
 ## 動作環境
 
@@ -32,7 +39,7 @@ CPUのみの場合は、**Intel第12世代以降の上位モデル、またはAM
 
 ## 使い方
 
-1. ZIPを「すべて展開」し、`座標OCR.exe`を起動します。
+1. 日本語版のZIPを「すべて展開」し、`座標OCR.exe`を起動します。
 2. 「PDF・写真を開く」で資料を選び、**見出しを除いた点名・X・Yのデータ行だけ**を囲んで「切り抜き」を押します。
 3. 「読み取り・確認」で対象画像にチェックし、OCRを実行します。
 4. 元資料と照合し、修正するセルをダブルクリックします。プロットで点の位置も確認できます。
@@ -67,15 +74,15 @@ COORDOCR is a Windows app that extracts point IDs and X/Y coordinates from table
 - Review point IDs and X/Y values alongside the original image, then apply any corrections.
 - Export selected tables in SIMA format. CSV and Excel copies of the coordinate lists are saved in the app's `data` folder.
 
-The interface supports English and Japanese. The official guide is in Japanese. Full-table mode exports one Excel sheet or CSV file per image. COORDOCR requires 64-bit Windows 11 (x64). We recommend at least 16 GB of RAM and 8 GB of free disk space, plus space for your project data. CPU mode is enabled by default. Compatible GPUs can use CUDA or Vulkan.
+The official guide is in Japanese. Full-table mode exports one Excel sheet or CSV file per image. COORDOCR requires 64-bit Windows 11 (x64). We recommend at least 16 GB of RAM and 8 GB of free disk space, plus space for your project data. CPU mode is enabled by default. Compatible GPUs can use CUDA or Vulkan.
 
-To get started, download the COORDOCR ZIP from the [latest release](https://github.com/chosashi-tsurumi/coordocr/releases/latest), extract the entire archive, and run `座標OCR.exe`. Always check the results against the original document before using them.
+To get started, download the [English ZIP](https://github.com/chosashi-tsurumi/coordocr/releases/download/v1.2.1/COORDOCR-v1.2.1-en.zip), extract the entire archive, and run `COORDOCR.exe`. Always check the results against the original document before using them.
 
 [Official download page and illustrated guide (Japanese)](https://chosashi-tsurumi.jp/coordocr?utm_source=github&utm_medium=referral&utm_campaign=coordocr&utm_content=readme_en)
 
 ### Reading survey coordinate tables with GLM-OCR
 
-[GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) can read a cropped survey table and return its rows as HTML. If you are building your own tool, you can use this workflow with your local survey formats. In SIMA mode, COORDOCR v1.2 expects **one point ID and two coordinates per row**.
+[GLM-OCR](https://huggingface.co/zai-org/GLM-OCR) can read a cropped survey table and return its rows as HTML. If you are building your own tool, you can use this workflow with your local survey formats. In SIMA mode, COORDOCR v1.2.1 expects **one point ID and two coordinates per row**.
 
 #### Prepare the image
 
